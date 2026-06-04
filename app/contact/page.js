@@ -31,6 +31,7 @@ const MapPinIcon = () => (
 
 export default function Contact() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -110,10 +111,9 @@ export default function Contact() {
       <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] pointer-events-none z-0" />
 
-      {/* Header / Navigation */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-[#060913]/80 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-cyan-950/10' 
+        scrolled || mobileMenuOpen
+          ? 'bg-[#060913]/90 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-cyan-950/10' 
           : 'bg-transparent py-6 border-b border-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -124,7 +124,7 @@ export default function Contact() {
               </span>
             </span>
             <span className="text-xl font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-slate-100 to-slate-300 group-hover:from-white group-hover:to-cyan-400 transition-all duration-300">
-              Tulsi's Technology
+              Tulsi&apos;s Technology
             </span>
           </Link>
 
@@ -146,10 +146,44 @@ export default function Contact() {
             </Link>
           </nav>
 
-          <Link href="/contact" className="px-5 py-2 text-xs font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-950/30 rounded-full border border-cyan-500/20 transition-all duration-300">
+          <Link href="/contact" className="hidden md:inline-flex px-5 py-2 text-xs font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-950/30 rounded-full border border-cyan-500/20 transition-all duration-300">
             Contact
           </Link>
+
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/50 rounded-lg transition-all duration-300"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? (
+              <svg className="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
+
+        {/* Mobile Menu Panel */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 right-0 flex flex-col space-y-4 px-6 py-4 bg-slate-950 border-b border-slate-800 shadow-xl">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">HOME</Link>
+            <Link href="/tech" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">TECH</Link>
+            <Link href="/dev" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">DEVELOPMENT</Link>
+            <Link href="/creative" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">CREATIVE</Link>
+            
+            {/* Ensure this Civic link is present and strictly pointing to /civic */}
+            <Link href="/civic" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white block">CIVIC</Link>
+            
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="mt-4 px-6 py-2 text-sm font-bold text-white bg-blue-600 rounded-full text-center">
+              GET IN TOUCH
+            </Link>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -164,7 +198,7 @@ export default function Contact() {
             Communication Gate
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
-            Let's Connect
+            Let&apos;s Connect
           </h1>
           <p className="text-lg text-slate-400 font-light leading-relaxed">
             Send a direct message, or find direct contact coordinates below.
@@ -349,7 +383,7 @@ export default function Contact() {
       <footer className="py-12 px-6 border-t border-slate-900/60 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
           <div>
-            © {new Date().getFullYear()} Tulsi's Technology. Engineered for Speed & Impact.
+            © {new Date().getFullYear()} Tulsi&apos;s Technology. Engineered for Speed & Impact.
           </div>
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-slate-400 transition-colors duration-300">Home</Link>

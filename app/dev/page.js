@@ -42,6 +42,7 @@ const NetworkIcon = () => (
 
 export default function DevPortfolio() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectType, setProjectType] = useState('webapp');
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
@@ -112,8 +113,8 @@ export default function DevPortfolio() {
 
       {/* Header / Navigation */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-[#060913]/80 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-amber-950/10' 
+        scrolled || mobileMenuOpen
+          ? 'bg-[#060913]/90 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-amber-950/10' 
           : 'bg-transparent py-6 border-b border-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -124,7 +125,7 @@ export default function DevPortfolio() {
               </span>
             </span>
             <span className="text-xl font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-slate-100 to-slate-300 group-hover:from-white group-hover:to-amber-400 transition-all duration-300">
-              Tulsi's Technology
+              Tulsi&apos;s Technology
             </span>
           </Link>
 
@@ -146,13 +147,47 @@ export default function DevPortfolio() {
             </Link>
           </nav>
 
-          <Link href="/contact" className="relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <Link href="/contact" className="hidden md:inline-flex relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-amber-400">
             <span className="absolute inset-0 bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300 group-hover:scale-105" />
             <span className="relative flex px-6 py-2.5 rounded-full bg-[#060913] text-xs font-semibold tracking-wider uppercase text-white transition-colors duration-300 group-hover:bg-transparent">
               Get in Touch
             </span>
           </Link>
+
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-400/50 rounded-lg transition-all duration-300"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? (
+              <svg className="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
+
+        {/* Mobile Menu Panel */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 right-0 flex flex-col space-y-4 px-6 py-4 bg-slate-950 border-b border-slate-800 shadow-xl">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">HOME</Link>
+            <Link href="/tech" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">TECH</Link>
+            <Link href="/dev" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">DEVELOPMENT</Link>
+            <Link href="/creative" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">CREATIVE</Link>
+            
+            {/* Ensure this Civic link is present and strictly pointing to /civic */}
+            <Link href="/civic" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white block">CIVIC</Link>
+            
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="mt-4 px-6 py-2 text-sm font-bold text-white bg-blue-600 rounded-full text-center">
+              GET IN TOUCH
+            </Link>
+          </div>
+        )}
       </header>
 
       {/* Hero Header Section */}
@@ -265,7 +300,7 @@ export default function DevPortfolio() {
           <h2 className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">Interactive Workspace</h2>
           <h3 className="text-3xl md:text-4xl font-extrabold text-white mb-4">Request a Build</h3>
           <p className="text-slate-400 font-light leading-relaxed max-w-2xl mx-auto text-sm">
-            Use this interface to submit a project build request. Fill out the fields below to send your development specifications directly to Tulsi's Technology.
+            Use this interface to submit a project build request. Fill out the fields below to send your development specifications directly to Tulsi&apos;s Technology.
           </p>
         </div>
 
@@ -373,7 +408,7 @@ export default function DevPortfolio() {
       <footer className="py-12 px-6 border-t border-slate-900/60 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
           <div>
-            © {new Date().getFullYear()} Tulsi's Technology. Engineered for Speed & Impact.
+            © {new Date().getFullYear()} Tulsi&apos;s Technology. Engineered for Speed & Impact.
           </div>
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-slate-400 transition-colors duration-300">Home</Link>

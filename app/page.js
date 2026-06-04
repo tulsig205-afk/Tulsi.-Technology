@@ -38,6 +38,7 @@ const ArrowRightIcon = () => (
 
 export default function HomepageHub() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Handle scroll effect for glass navbar
   useEffect(() => {
@@ -65,8 +66,8 @@ export default function HomepageHub() {
 
       {/* Top Premium Navigation Bar */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-[#060913]/80 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-cyan-950/10' 
+        scrolled || mobileMenuOpen
+          ? 'bg-[#060913]/90 backdrop-blur-md border-b border-slate-800/80 py-4 shadow-lg shadow-cyan-950/10' 
           : 'bg-transparent py-6 border-b border-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -77,7 +78,7 @@ export default function HomepageHub() {
               </span>
             </span>
             <span className="text-xl font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-slate-100 to-slate-300 group-hover:from-white group-hover:to-cyan-400 transition-all duration-300">
-              Tulsi's Technology
+              Tulsi&apos;s Technology
             </span>
           </Link>
 
@@ -99,13 +100,47 @@ export default function HomepageHub() {
             </Link>
           </nav>
 
-          <Link href="/contact" className="relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-cyan-400">
+          <Link href="/contact" className="hidden md:inline-flex relative group overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-cyan-400">
             <span className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-fuchsia-500 transition-all duration-300 group-hover:scale-105" />
             <span className="relative flex px-6 py-2.5 rounded-full bg-[#060913] text-xs font-semibold tracking-wider uppercase text-white transition-colors duration-300 group-hover:bg-transparent">
               Get in Touch
             </span>
           </Link>
+
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/50 rounded-lg transition-all duration-300"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? (
+              <svg className="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
+
+        {/* Mobile Menu Panel */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 right-0 flex flex-col space-y-4 px-6 py-4 bg-slate-950 border-b border-slate-800 shadow-xl">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">HOME</Link>
+            <Link href="/tech" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">TECH</Link>
+            <Link href="/dev" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">DEVELOPMENT</Link>
+            <Link href="/creative" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white">CREATIVE</Link>
+            
+            {/* Ensure this Civic link is present and strictly pointing to /civic */}
+            <Link href="/civic" onClick={() => setMobileMenuOpen(false)} className="text-sm font-medium text-slate-300 hover:text-white block">CIVIC</Link>
+            
+            <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="mt-4 px-6 py-2 text-sm font-bold text-white bg-blue-600 rounded-full text-center">
+              GET IN TOUCH
+            </Link>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -146,192 +181,81 @@ export default function HomepageHub() {
             </svg>
           </a>
           <Link href="/contact" className="flex items-center gap-2 bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 hover:text-white px-8 py-4 rounded-xl transition-all duration-300 text-sm tracking-wide uppercase">
-            Let's Collaborate
+            Let&apos;s Collaborate
           </Link>
         </div>
       </section>
 
       {/* Core Pillars Section */}
-      <section id="pillars" className="py-20 md:py-32 px-6 max-w-7xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-widest text-cyan-500 mb-3">Modular Expertise</h2>
-            <h3 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Four Pillars of Excellence</h3>
-          </div>
-          <p className="text-slate-400 max-w-md font-light leading-relaxed">
-            Click into each card to see live project case-studies, production infrastructure details, and operational performance metrics.
-          </p>
-        </div>
-
-        {/* Grid of Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <section id="pillars" className="w-full py-12 md:py-24 relative z-10 px-6 max-w-7xl mx-auto">
+        <div className="container mx-auto px-4 md:px-6">
           
-          {/* Card 1: Technology (Cyan) */}
-          <Link href="/tech" className="group relative block overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/30 hover:bg-cyan-950/5">
-            {/* Glowing Accent Border & Glow */}
-            <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="mb-10">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
+              Four Pillars of Excellence
+            </h2>
+          </div>
+
+          {/* RESPONSIVE GRID: grid-cols-1 for mobile, md:grid-cols-2 for desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
             
-            {/* Card Header & Icon */}
-            <div className="mb-8 inline-flex p-4 rounded-2xl bg-slate-900 border border-slate-800 text-cyan-400 group-hover:scale-110 group-hover:bg-cyan-500/10 group-hover:border-cyan-500/30 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all duration-500">
-              <TechIcon />
-            </div>
+            {/* Card 1: Automation & Systems */}
+            <Link href="/tech" className="flex flex-col p-5 sm:p-6 md:p-8 bg-slate-950/50 border border-slate-800 rounded-3xl hover:border-cyan-500/30 hover:bg-cyan-950/5 transition-colors group">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center mb-4 sm:mb-6 text-cyan-400 group-hover:scale-110 transition-transform">
+                <TechIcon />
+              </div>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors">
+                Automation & Systems
+              </h3>
+              <p className="text-xs sm:text-sm md:text-base text-slate-400 mb-4 sm:mb-6 flex-grow leading-relaxed">
+                Automating workflows using n8n, designing scalable serverless architectures, and deploying cloud operations with strict reliability standards.
+              </p>
+              <span className="text-xs sm:text-sm font-bold text-cyan-400 hover:text-cyan-300">ENTER TECH SPACE →</span>
+            </Link>
 
-            {/* Content */}
-            <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors duration-300">
-              Automation & Systems
-            </h4>
-            <p className="text-slate-400 font-light mb-8 line-clamp-3">
-              Automating workflows using n8n, designing scalable serverless architectures, and deploying cloud operations with strict reliability standards.
-            </p>
+            {/* Card 2: Website & App Dev */}
+            <Link href="/dev" className="flex flex-col p-5 sm:p-6 md:p-8 bg-slate-950/50 border border-slate-800 rounded-3xl hover:border-amber-500/30 hover:bg-amber-950/5 transition-colors group">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center mb-4 sm:mb-6 text-amber-400 group-hover:scale-110 transition-transform">
+                <DevIcon />
+              </div>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-amber-300 transition-colors">
+                Website & App Dev
+              </h3>
+              <p className="text-xs sm:text-sm md:text-base text-slate-400 mb-4 sm:mb-6 flex-grow leading-relaxed">
+                Designing high-performance web applications, engineering robust native mobile apps, and writing clean, scalable codebase with modern toolings.
+              </p>
+              <span className="text-xs sm:text-sm font-bold text-amber-400 hover:text-amber-300">ENTER DEV SPACE →</span>
+            </Link>
 
-            {/* List of capabilities */}
-            <ul className="space-y-3 mb-8 border-t border-slate-900 pt-6">
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                Autonomous n8n Workflows
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                Serverless API Deployments
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                DevOps & Cloud Monitoring
-              </li>
-            </ul>
+            {/* Card 3: Cinematic Media */}
+            <Link href="/creative" className="flex flex-col p-5 sm:p-6 md:p-8 bg-slate-950/50 border border-slate-800 rounded-3xl hover:border-fuchsia-500/30 hover:bg-fuchsia-950/5 transition-colors group">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center mb-4 sm:mb-6 text-fuchsia-400 group-hover:scale-110 transition-transform">
+                <CreativeIcon />
+              </div>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-fuchsia-300 transition-colors">
+                Cinematic Media
+              </h3>
+              <p className="text-xs sm:text-sm md:text-base text-slate-400 mb-4 sm:mb-6 flex-grow leading-relaxed">
+                Directing post-production pipelines, editing ultra-premium cinematic videos, and engineering immersive interactive web visual experiences.
+              </p>
+              <span className="text-xs sm:text-sm font-bold text-fuchsia-400 hover:text-fuchsia-300">ENTER CREATIVE SPACE →</span>
+            </Link>
 
-            {/* Link Text */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400 group-hover:text-cyan-300">
-              Enter Tech Space
-              <ArrowRightIcon />
-            </div>
-          </Link>
+            {/* Card 4: Civic Transparency */}
+            <Link href="/civic" className="flex flex-col p-5 sm:p-6 md:p-8 bg-slate-950/50 border border-slate-800 rounded-3xl hover:border-emerald-500/30 hover:bg-emerald-950/5 transition-colors group">
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center mb-4 sm:mb-6 text-emerald-400 group-hover:scale-110 transition-transform">
+                <CivicIcon />
+              </div>
+              <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-emerald-300 transition-colors">
+                Civic Transparency
+              </h3>
+              <p className="text-xs sm:text-sm md:text-base text-slate-400 mb-4 sm:mb-6 flex-grow leading-relaxed">
+                Building open-source tools to democratise institutional intelligence, process public archives, and generate insightful civic records.
+              </p>
+              <span className="text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300">ENTER CIVIC SPACE →</span>
+            </Link>
 
-          {/* Card 2: Web & App Dev (Amber/Gold) */}
-          <Link href="/dev" className="group relative block overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-amber-500/30 hover:bg-amber-950/5">
-            {/* Glowing Accent Border & Glow */}
-            <div className="absolute inset-0 bg-gradient-to-t from-amber-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            {/* Card Header & Icon */}
-            <div className="mb-8 inline-flex p-4 rounded-2xl bg-slate-900 border border-slate-800 text-amber-400 group-hover:scale-110 group-hover:bg-amber-500/10 group-hover:border-amber-500/30 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all duration-500">
-              <DevIcon />
-            </div>
-
-            {/* Content */}
-            <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors duration-300">
-              Website & App Dev
-            </h4>
-            <p className="text-slate-400 font-light mb-8 line-clamp-3">
-              Designing high-performance web applications, engineering robust native mobile apps, and writing clean, scalable codebase with modern toolings.
-            </p>
-
-            {/* List of capabilities */}
-            <ul className="space-y-3 mb-8 border-t border-slate-900 pt-6">
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                Next.js & React Applications
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                Cross-Platform Android/Kotlin
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                Premium Tailwind Styling
-              </li>
-            </ul>
-
-            {/* Link Text */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 group-hover:text-amber-300">
-              Explore Dev Space
-              <ArrowRightIcon />
-            </div>
-          </Link>
-
-          {/* Card 3: Creative (Fuchsia) */}
-          <Link href="/creative" className="group relative block overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-fuchsia-500/30 hover:bg-fuchsia-950/5">
-            {/* Glowing Accent Border & Glow */}
-            <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            {/* Card Header & Icon */}
-            <div className="mb-8 inline-flex p-4 rounded-2xl bg-slate-900 border border-slate-800 text-fuchsia-400 group-hover:scale-110 group-hover:bg-fuchsia-500/10 group-hover:border-fuchsia-500/30 group-hover:shadow-[0_0_20px_rgba(240,82,244,0.15)] transition-all duration-500">
-              <CreativeIcon />
-            </div>
-
-            {/* Content */}
-            <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-fuchsia-300 transition-colors duration-300">
-              Cinematic Media
-            </h4>
-            <p className="text-slate-400 font-light mb-8 line-clamp-3">
-              Directing post-production pipelines, editing ultra-premium cinematic videos, and engineering immersive interactive web visual experiences.
-            </p>
-
-            {/* List of capabilities */}
-            <ul className="space-y-3 mb-8 border-t border-slate-900 pt-6">
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" />
-                Premium Video Editing
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" />
-                Color Grading & Audio Design
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400" />
-                High-Fidelity Assets Production
-              </li>
-            </ul>
-
-            {/* Link Text */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-fuchsia-400 group-hover:text-fuchsia-300">
-              View Creative Works
-              <ArrowRightIcon />
-            </div>
-          </Link>
-
-          {/* Card 4: Civic (Emerald) */}
-          <Link href="/civic" className="group relative block overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/40 backdrop-blur-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:border-emerald-500/30 hover:bg-emerald-950/5">
-            {/* Glowing Accent Border & Glow */}
-            <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            {/* Card Header & Icon */}
-            <div className="mb-8 inline-flex p-4 rounded-2xl bg-slate-900 border border-slate-800 text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/30 group-hover:shadow-[0_0_20px_rgba(52,211,153,0.15)] transition-all duration-500">
-              <CivicIcon />
-            </div>
-
-            {/* Content */}
-            <h4 className="text-2xl font-bold text-white mb-3 group-hover:text-emerald-300 transition-colors duration-300">
-              Civic Transparency
-            </h4>
-            <p className="text-slate-400 font-light mb-8 line-clamp-3">
-              Building open-source tools to democratise institutional intelligence, process public archives, and generate insightful civic records.
-            </p>
-
-            {/* List of capabilities */}
-            <ul className="space-y-3 mb-8 border-t border-slate-900 pt-6">
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Institutional Data Dashboards
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Archive Processing & Search
-              </li>
-              <li className="flex items-center gap-3 text-xs text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Community Engagement Tools
-              </li>
-            </ul>
-
-            {/* Link Text */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 group-hover:text-emerald-300">
-              Explore Civic Projects
-              <ArrowRightIcon />
-            </div>
-          </Link>
-
+          </div>
         </div>
       </section>
 
@@ -361,7 +285,7 @@ export default function HomepageHub() {
       <footer className="py-12 px-6 border-t border-slate-900/60 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500">
           <div>
-            © {new Date().getFullYear()} Tulsi's Technology. Engineered for Speed & Impact.
+            © {new Date().getFullYear()} Tulsi&apos;s Technology. Engineered for Speed & Impact.
           </div>
           <div className="flex items-center gap-6">
             <Link href="/tech" className="hover:text-cyan-400 transition-colors duration-300">Technology</Link>
